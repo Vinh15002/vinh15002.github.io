@@ -1,0 +1,151 @@
+:root {
+  --sun: #ffc62e;
+  --ink: #26154f;
+  --paper: #ffffff;
+  --coral: #ff5d4d;
+  --teal: #0aa58f;
+  --violet: #6a45e0;
+  --gutter: clamp(1.25rem, 5vw, 4.5rem);
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--paper);
+  font: 1.125rem/1.6 system-ui, "Segoe UI", Roboto, sans-serif;
+}
+
+h1, h2, h3, .block {
+  font-family: "Arial Rounded MT Bold", ui-rounded, "Segoe UI Black", Roboto, system-ui, sans-serif;
+  font-weight: 900;
+}
+h1, h2, h3, p { margin: 0; }
+h2 { text-wrap: balance; }
+
+a { color: var(--sun); text-underline-offset: 0.18em; overflow-wrap: anywhere; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; border-radius: 2px; }
+
+/* Hero: four blocks spell the name, and a small character hops across them */
+.hero {
+  min-height: min(92svh, 54rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(6rem, 16vh, 9rem);
+  padding: clamp(2rem, 6vw, 4rem) var(--gutter) 0;
+  background: var(--sun);
+  color: var(--ink);
+  overflow: hidden;
+}
+h1 {
+  max-width: 13ch;
+  font-size: clamp(2.9rem, 7.5vw, 6rem);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+}
+
+.stage {
+  position: relative;
+  container-type: size;
+  height: clamp(13rem, 40svh, 24rem);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  align-items: end;
+  gap: clamp(0.4rem, 1.2vw, 1rem);
+}
+.block {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  margin: 0 0 -1.5rem;
+  padding: 0.1em 0 0;
+  border: 0;
+  border-radius: clamp(12px, 2.4vw, 28px);
+  color: var(--paper);
+  font-size: min(18cqw, 40cqh);
+  line-height: 1;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.block:nth-child(1) { height: 62%; background: var(--coral); }
+.block:nth-child(2) { height: 88%; background: var(--violet); }
+.block:nth-child(3) { height: 72%; background: var(--paper); color: var(--ink); }
+.block:nth-child(4) { height: 100%; background: var(--teal); }
+.block:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; }
+
+.hopper {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: clamp(2.6rem, 9cqw, 5.5rem);
+  aspect-ratio: 1;
+  pointer-events: none;
+}
+.body {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16%;
+  padding-bottom: 12%;
+  border-radius: 34% 34% 26% 26%;
+  background: var(--ink);
+  transform-origin: 50% 100%;
+}
+.body i {
+  width: 17%;
+  height: 30%;
+  border-radius: 50%;
+  background: var(--paper);
+  translate: var(--look, 0) 0;
+  transition: translate 0.2s;
+}
+
+/* Below the hero */
+main section {
+  display: grid;
+  grid-template-columns: minmax(9rem, 1fr) 2.5fr;
+  gap: 0.75rem 2rem;
+  padding: clamp(2.5rem, 6vw, 4.5rem) var(--gutter);
+  border-bottom: 1px solid rgb(255 255 255 / 0.18);
+}
+h2 { font-size: 2rem; line-height: 1.1; }
+main section > p { max-width: 36rem; font-size: 1.25rem; }
+
+.games {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  gap: 2.5rem 2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.games img { display: block; width: 100%; height: auto; margin-bottom: 1rem; border-radius: 16px; }
+.games h3 { font-size: 1.4rem; line-height: 1.2; }
+
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  padding: 2rem var(--gutter);
+}
+
+@media (max-width: 40rem) {
+  main section { grid-template-columns: 1fr; }
+}
+
+/* Privacy page */
+.plain { background: var(--paper); color: var(--ink); font-size: 1.0625rem; }
+.plain a { color: #5430c4; }
+.policy { max-width: 46rem; padding: 2rem var(--gutter) 4rem; box-sizing: content-box; }
+.policy h1 { max-width: none; margin: 2.5rem 0 0.75rem; font-size: clamp(2.25rem, 7vw, 3.5rem); }
+.policy h2 { margin: 2.75rem 0 0.75rem; font-size: 1.35rem; }
+.policy p + p, .policy ul { margin-top: 0.9rem; }
+.policy ul { padding-left: 1.2rem; margin-bottom: 0; }
+.policy li + li { margin-top: 0.5rem; }
